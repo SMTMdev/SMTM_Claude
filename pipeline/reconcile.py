@@ -200,7 +200,8 @@ def main(data_dir):
         if stmt.strip():
             con.execute(stmt)
     print(con.execute("SELECT count(DISTINCT cand_id), count(DISTINCT cmte_id), sum(ab_forwarded), sum(camp_explicit), sum(camp_matched), sum(camp_unclear) FROM recon_committee").fetchall())
-    print(con.execute("SELECT * FROM ab_overall ORDER BY kind, amount DESC").df().to_string())
+    for row in con.execute("SELECT * FROM ab_overall ORDER BY kind, amount DESC").fetchall():
+        print(*row, sep="\t")
 
 
 if __name__ == "__main__":
