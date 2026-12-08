@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActBlue Earmark Reconciliation</title>
+<meta name="claude:search" content="A public lookup tool that traces contributions made through ActBlue in the 2023-2024 U.S. federal election cycle to candidates for President, Senate and House, and checks them against what each campaign reported to the FEC. Search or filter candidates in a table, open one to see a ledger-style reconciliation, monthly chart and committee figures, each linked to official FEC and IRS sources. Looks like an audit report: white page, dark ink, one yellow highlight.">
+<meta name="description" content="Trace 2023-2024 contributions made through ActBlue to federal candidates and reconcile them with each campaign's FEC reports. All figures come from official FEC and IRS records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top band">
+  <div class="wrap toprow">
+    <a class="brand" href="#">ActBlue Earmark Reconciliation <span>2023–2024 cycle</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#">Candidates</a>
+      <a href="#method">How it works</a>
+      <a href="#verification">Verification</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <p id="loading" class="band wrap" role="status">Loading official data…</p>
+  <noscript><p class="band wrap">This site needs JavaScript to search the data. The full data set can be downloaded as <a href="data/candidates.csv">candidates.csv</a>.</p></noscript>
+
+  <!-- Home: finding, figures, chart, searchable table -->
+  <section id="view-home" class="view" hidden>
+    <div class="band hero">
+      <div class="wrap herogrid">
+        <div>
+          <h1 id="finding">How money given through ActBlue reached federal candidates</h1>
+          <p class="lede" id="lede"></p>
+          <div class="figs" id="figs"></div>
+        </div>
+        <figure class="panel">
+          <figcaption><strong>Largest recipients.</strong> Bar length is what ActBlue reports forwarding. The dark part is what the campaign itemized by donor name as received through ActBlue. The hatched remainder must fall within the campaign's unitemized contributions (gifts from donors giving $200 or less).</figcaption>
+          <div id="topbars" class="bars"></div>
+          <p class="legend"><span class="key k1"></span>Campaign itemized via ActBlue <span class="key k2"></span>Not itemized by name</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <h2>Find a candidate</h2>
+        <form id="filters" class="filters" role="search" onsubmit="return false">
+          <label class="grow">Name, state or FEC ID<input id="q" type="search" autocomplete="off" placeholder="e.g. Baldwin, TX, H4CA12345"></label>
+          <label>Office<select id="f-office"><option value="">All</option><option>President</option><option>Senate</option><option>House</option></select></label>
+          <label>Party<select id="f-party"><option value="">All</option></select></label>
+          <label>State<select id="f-state"><option value="">All</option></select></label>
+          <label>Result<select id="f-status"><option value="">All</option></select></label>
+          <label>Election year<select id="f-year"><option value="">All</option></select></label>
+          <button type="button" id="reset" class="ghost">Reset</button>
+        </form>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="scroll">
+          <table class="grid" id="tbl">
+            <thead><tr>
+              <th scope="col" data-k="name">Candidate</th>
+              <th scope="col" data-k="office">Office</th>
+              <th scope="col" class="num" data-k="ab_forwarded">ActBlue forwarded</th>
+              <th scope="col" class="num" data-k="camp_itemized">Campaign itemized via ActBlue</th>
+              <th scope="col" class="num" data-k="gap">Not itemized</th>
+              <th scope="col" class="num" data-k="camp_unitemized">Campaign unitemized (all sources)</th>
+              <th scope="col" data-k="status">Result</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="pager" id="pager"></div>
+        <p class="small"><a href="data/candidates.csv" download>Download all figures (CSV)</a> · Every figure links to its FEC source on the candidate's page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Candidate detail -->
+  <section id="view-cand" class="view" hidden>
+    <div class="band hero"><div class="wrap" id="cand-head"></div></div>
+    <div class="band"><div class="wrap" id="cand-body"></div></div>
+  </section>
+
+  <!-- Methodology -->
+  <section id="view-method" class="view prose band" hidden>
+    <div class="wrap narrow">
+      <h1>How it works</h1>
+      <p class="lede">ActBlue is a federal political committee (FEC ID C00401224) that processes online contributions. When a donor gives to a candidate through ActBlue, ActBlue reports receiving the money and passing it on, and the candidate's campaign reports receiving it. This site compares the two sets of reports, candidate by candidate.</p>
+      <h2>What is compared</h2>
+      <table class="grid def">
+        <tbody>
+          <tr><th scope="row">ActBlue received</th><td>Contributions ActBlue reports receiving that were earmarked for the committee. Schedule A, line 11a(i), of ActBlue's Form 3X reports.</td></tr>
+          <tr><th scope="row">ActBlue forwarded</th><td>Earmarked contributions ActBlue reports passing on to the committee. Schedule B, line 23.</td></tr>
+          <tr><th scope="row">Refunded to donors</th><td>Contributions ActBlue refunded that were earmarked for the committee. Schedule B, line 28a.</td></tr>
+          <tr><th scope="row">Timing difference</th><td>Received, minus forwarded, minus refunded. Positive when money given in the last days of December 2024 was forwarded in January 2025, after the cycle ended; negative when ActBlue forwarded or refunded money in the cycle that it received earlier.</td></tr>
+          <tr><th scope="row">Campaign itemized via ActBlue</th><td>Contributions the campaign listed by donor name that came through ActBlue, from the FEC's individual contributions file. Two kinds count: those the campaign coded as earmarked through ActBlue (transaction type 15E, ActBlue as conduit), and any other itemized contribution that matches one of ActBlue's own records for the same committee: same donor last name, first name, ZIP code and amount, dated within five days. Campaigns code ActBlue money in different ways (some leave the conduit blank, some record it as an ordinary contribution), so tracing each record finds money that coding alone would miss.</td></tr>
+          <tr><th scope="row">Missing from the detail file</th><td>The campaign's itemized total on its summary page, minus the itemized records the FEC's detail file actually holds for it. The detail file omits some small itemized entries, so this money was itemized but cannot be searched by name.</td></tr>
+          <tr><th scope="row">Campaign unitemized</th><td>All individual contributions the campaign received from donors whose gifts totaled $200 or less in the cycle. Campaigns report these as one total, without names or a breakdown by source.</td></tr>
+        </tbody>
+      </table>
+      <h2>The tests</h2>
+      <ol>
+        <li><strong>ActBlue's own books.</strong> For each committee, what ActBlue received should equal what it forwarded plus what it refunded, apart from money still in transit at the end of the cycle.</li>
+        <li><strong>Totals.</strong> What ActBlue forwarded to a campaign cannot be more than everything the campaign reports receiving from individual donors. This test uses only the two filers' official totals and needs no record matching. A campaign that fails it is marked <em>Not reconciled</em>.</li>
+        <li><strong>Detail.</strong> ActBlue money that cannot be found by name among the campaign's itemized contributions must fit within what the campaign reported without names: its unitemized contributions, plus anything itemized but missing from the FEC's detail file. A campaign that passes the totals test but fails this one is marked <em>Partly traced</em>.</li>
+        <li><strong>Donors over $200.</strong> Federal law requires a campaign to list by name each donor whose contributions total more than $200 in the election cycle (52 U.S.C. 30104(b)(3)(A)). For each committee, the site counts the donors whose earmarked gifts through ActBlue passed $200 and how many appear by name anywhere on the campaign's itemized contributions. Matching uses last name, first given name and five-digit ZIP code, so nicknames, typos and moves cause some false misses.</li>
+      </ol>
+      <p>Tests 2 and 3 use only money ActBlue forwarded during the period the campaign's reports cover. If a campaign has not filed reports for the end of the cycle, money forwarded after its last report is shown separately and the campaign is marked <em>Reports missing</em>.</p>
+      <h2>Results</h2>
+      <dl class="results">
+        <dt><span class="pill consistent">Consistent</span></dt><dd>Both tests pass. This shows the reports fit together, not that every dollar was traced: the unitemized total also holds small gifts made directly to the campaign.</dd>
+        <dt><span class="pill partly_traced">Partly traced</span></dt><dd>The totals fit, but some ActBlue money could not be found by name and is more than the campaign's unnamed contributions can hold. Name spellings, combined entries and coding differences are common causes. A weaker signal than <em>Not reconciled</em>.</dd>
+        <dt><span class="pill campaign_higher">Campaign higher</span></dt><dd>The campaign itemized more ActBlue money than ActBlue reports forwarding. Usual causes are money from a Democratic nominee fund, contributions recorded in different report periods, amendments, or a wrong conduit ID on the campaign's reports. Some campaigns of candidates who did not use ActBlue at all fall here, which points to coding errors.</dd>
+        <dt><span class="pill gap">Not reconciled</span></dt><dd>ActBlue reports forwarding more than the campaign reports receiving from all individual donors combined. This is a flag for a closer look, not a finding of wrongdoing; late or missing amendments are the most common cause.</dd>
+        <dt><span class="pill reports_missing">Reports missing</span></dt><dd>ActBlue forwarded money after the end of the period covered by the campaign's last report.</dd>
+        <dt><span class="pill no_reports">No campaign reports</span></dt><dd>ActBlue reports forwarding money to the committee, but the FEC has no financial reports from the committee for the cycle, in either its bulk files or its API.</dd>
+        <dt><span class="pill not_verified">Not verified</span></dt><dd>The campaign's totals in the FEC bulk files did not match the FEC's API, or could not be checked. Campaign figures are withheld until they can be verified.</dd>
+      </dl>
+      <p>Differences up to $100, or 0.5 percent of the amount forwarded, are treated as rounding.</p>
+      <h2>Scope</h2>
+      <ul>
+        <li><strong>Cycle:</strong> January 1, 2023, through December 31, 2024, covering ActBlue's 14 current (amendment-resolved) reports for the period.</li>
+        <li><strong>Offices:</strong> President, Senate and House of Representatives. Vice presidential candidates run on the presidential ticket and have no committees of their own, so their money appears under the presidential candidate.</li>
+        <li><strong>Committees:</strong> each candidate's principal and other authorized campaign committees, as linked in the FEC's candidate-committee file. Joint fundraising committees, leadership PACs and party committees are not candidate committees and are excluded.</li>
+        <li><strong>Democratic nominee funds:</strong> ActBlue holds some contributions for whoever becomes the Democratic nominee in a district or state (FEC Advisory Opinions 1977-16 and 1982-23). These are shown on the candidate's page for context; they are paid out to the nominee and then appear as forwarded money.</li>
+        <li><strong>Shared committees:</strong> a committee linked to more than one candidate (for example, a presidential committee that changed candidates) is shown under each, with a note. Totals across candidates count it once.</li>
+      </ul>
+      <h2>What this site does not do</h2>
+      <p>It does not say whether any contribution was lawful, whether any donor is real, or whether any campaign broke a rule. It reports what official filings say and where they disagree. Questions about a specific filing can go to the FEC's Reports Analysis Division through <a href="https://www.fec.gov/">fec.gov</a>.</p>
+    </div>
+  </section>
+
+  <!-- Verification -->
+  <section id="view-verification" class="view band" hidden>
+    <div class="wrap">
+      <h1>Verification</h1>
+      <p class="lede narrow">Every figure on this site is checked against a second official source before it is published. If ActBlue's filings do not match the FEC's own totals to the cent, the site is not updated.</p>
+      <div id="ver-summary" class="figs"></div>
+      <h2>ActBlue's reports, line by line</h2>
+      <p class="narrow">Each line total was summed from ActBlue's original electronic filing and compared with the total the FEC computed for the same report.</p>
+      <div class="scroll"><table class="grid" id="ver-tbl"><thead><tr><th scope="col">Report</th><th scope="col">Coverage ends</th><th scope="col">Line</th><th scope="col" class="num">Summed from filing</th><th scope="col" class="num">FEC total</th><th scope="col">Result</th></tr></thead><tbody></tbody></table></div>
+      <h2>Campaign committees</h2>
+      <p class="narrow" id="ver-cmte"></p>
+      <h2>Earmarks that could not be attributed</h2>
+      <p class="narrow">ActBlue's memos are limited to 100 characters. For a few long committee names the committee ID is cut off. These are matched by name or by the part of the ID that remains when exactly one committee fits; the rest are listed here and left out of every candidate's figures.</p>
+      <div class="scroll"><table class="grid" id="unid-tbl"><thead><tr><th scope="col">Memo text in ActBlue's filing</th><th scope="col">Type</th><th scope="col" class="num">Entries</th><th scope="col" class="num">Amount</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="view-sources" class="view prose band" hidden>
+    <div class="wrap narrow">
+      <h1>Sources</h1>
+      <p class="lede">Only U.S. government sources are used. Nothing comes from news reports, commercial databases or the committees' own websites.</p>
+      <h2>Federal Election Commission</h2>
+      <ul>
+        <li>ActBlue's original Form 3X electronic filings, from the FEC document server: <span id="src-filings"></span></li>
+        <li>FEC bulk data, 2023–2024: <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">candidate master, candidate-committee linkage, committee master, committee summary, and itemized individual contributions</a></li>
+        <li>OpenFEC API (<a href="https://api.open.fec.gov/developers/">api.open.fec.gov</a>): ActBlue's processed report totals, and two-year totals for every House, Senate and presidential committee, used for verification</li>
+      </ul>
+      <h2>Internal Revenue Service</h2>
+      <p>ActBlue's political committee files with the FEC, not the IRS. Its nonprofit affiliates file Form 990, shown here for context only. Money given through them cannot legally go to candidates, so it is not part of any reconciliation.</p>
+      <div class="scroll"><table class="grid" id="irs-tbl"><thead><tr><th scope="col">Organization</th><th scope="col">Tax year</th><th scope="col" class="num">Total revenue</th><th scope="col" class="num">Contributions received</th><th scope="col" class="num">Grants paid</th><th scope="col" class="num">Total expenses</th></tr></thead><tbody></tbody></table></div>
+      <p class="small">Source: IRS Tax Exempt Organization Search e-file data (<a href="https://apps.irs.gov/pub/epostcard/990/xml/">apps.irs.gov</a>), figures as filed on Form 990, Part I.</p>
+      <h2>Build</h2>
+      <p id="src-build"></p>
+      <p>The code that builds this site is open source. Anyone can rerun it and get the same figures.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>An independent, nonpartisan public tool. Not affiliated with the FEC, the IRS, ActBlue or any campaign. All data are public records.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
