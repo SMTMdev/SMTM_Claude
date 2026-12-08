@@ -108,12 +108,17 @@ on the next run.
 
 The website is static: HTML, CSS, JavaScript and JSON/CSV data files, with no server or
 database. Any static host serves it. The included GitHub Actions workflow
-(`.github/workflows/build.yml`) rebuilds the data weekly, so late amendments are picked up, and
-publishes to GitHub Pages:
+(`.github/workflows/build.yml`) publishes to GitHub Pages:
 
-1. In the repository's **Settings → Secrets and variables → Actions**, add `FEC_API_KEY`.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Run the workflow from the **Actions** tab, or wait for the weekly schedule.
+- **On every push to `main`** it publishes the site and the verified data already committed in
+  `site/data/`. This takes about a minute and needs no API key.
+- **Weekly, and when run by hand** from the Actions tab, it first rebuilds every figure from
+  official sources, so late amendments are picked up. If verification fails, nothing is published.
+
+One-time setup:
+
+1. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions**, add `FEC_API_KEY` (needed by the rebuild).
 
 GitHub Pages and Actions are free for public repositories. Pages serves through a global content
 delivery network, so traffic spikes need no action. The same `site/` folder can also be hosted on

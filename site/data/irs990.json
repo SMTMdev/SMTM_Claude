@@ -1,0 +1,58 @@
+[
+ {
+  "ein": "473739141",
+  "organization": "ActBlue Charities Inc",
+  "tax_period": "202312",
+  "return_type": "990",
+  "object_id": "202403189349308100",
+  "source_zip": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+  "source_member": "2024_TEOS_XML_11A/202403189349308100_public.xml",
+  "total_revenue": 1665834.0,
+  "contributions_and_grants_received": 1381666.0,
+  "grants_paid": 0.0,
+  "total_expenses": 730846.0,
+  "net_assets_end_of_year": 6686313.0
+ },
+ {
+  "ein": "473739141",
+  "organization": "ActBlue Charities Inc",
+  "tax_period": "202412",
+  "return_type": "990",
+  "object_id": "202533179349307948",
+  "source_zip": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11B.zip",
+  "source_member": "202533179349307948_public.xml",
+  "total_revenue": 2185191.0,
+  "contributions_and_grants_received": 1697000.0,
+  "grants_paid": 64000.0,
+  "total_expenses": 755244.0,
+  "net_assets_end_of_year": 8116260.0
+ },
+ {
+  "ein": "455097038",
+  "organization": "ActBlue Civics Inc",
+  "tax_period": "202312",
+  "return_type": "990",
+  "object_id": "202443189349308009",
+  "source_zip": "https://apps.irs.gov/pub/epostcard/990/xml/2024/2024_TEOS_XML_11A.zip",
+  "source_member": "2024_TEOS_XML_11A/202443189349308009_public.xml",
+  "total_revenue": 2021009.0,
+  "contributions_and_grants_received": 1815049.0,
+  "grants_paid": 0.0,
+  "total_expenses": 2650044.0,
+  "net_assets_end_of_year": 4522564.0
+ },
+ {
+  "ein": "455097038",
+  "organization": "ActBlue Civics Inc",
+  "tax_period": "202412",
+  "return_type": "990",
+  "object_id": "202503179349308760",
+  "source_zip": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",
+  "source_member": "202503179349308760_public.xml",
+  "total_revenue": 3117422.0,
+  "contributions_and_grants_received": 2750953.0,
+  "grants_paid": 0.0,
+  "total_expenses": 1420885.0,
+  "net_assets_end_of_year": 6219101.0
+ }
+]
