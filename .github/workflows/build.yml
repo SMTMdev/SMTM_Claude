@@ -1,0 +1,56 @@
+name: Publish site
+
+on:
+  # A push to main publishes the site and data already in the repository (fast, no API key needed).
+  push:
+    branches: [main]
+  # The weekly and manual runs rebuild every figure from official sources first.
+  schedule:
+    - cron: "17 9 * * 1"     # Mondays 09:17 UTC: picks up amended reports
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: github.event_name != 'push'
+        run: pip install -r requirements.txt
+      - name: Free disk space
+        if: github.event_name != 'push'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Rebuild from official sources (stops, and publishes nothing, if verification fails)
+        if: github.event_name != 'push'
+        env:
+          FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
+        run: ./build.sh "$RUNNER_TEMP/data" site
+      - name: Check the site data is present
+        run: test -s site/data/candidates.json && test -s site/data/verification.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

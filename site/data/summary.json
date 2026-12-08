@@ -1,0 +1,204 @@
+{
+ "built": "2026-12-08 00:51 UTC",
+ "cycle": "2023-2024 (January 1, 2023, through December 31, 2024)",
+ "candidates": 1145,
+ "committees": 1153,
+ "status_counts": {
+  "gap": 34,
+  "reports_missing": 49,
+  "no_reports": 147,
+  "not_verified": 0,
+  "partly_traced": 155,
+  "campaign_higher": 43,
+  "consistent": 717,
+  "none": 0
+ },
+ "ab_overall": [
+  {
+   "kind": "C",
+   "recipient_class": "other committee (PAC, party, joint fundraising)",
+   "amount": 22112632.24,
+   "n": 349352
+  },
+  {
+   "kind": "C",
+   "recipient_class": "candidate committee",
+   "amount": 20125415.98,
+   "n": 114287
+  },
+  {
+   "kind": "F",
+   "recipient_class": "other committee (PAC, party, joint fundraising)",
+   "amount": 1839484132.2,
+   "n": 57203372
+  },
+  {
+   "kind": "F",
+   "recipient_class": "candidate committee",
+   "amount": 1784234981.08,
+   "n": 38998426
+  },
+  {
+   "kind": "F",
+   "recipient_class": "unidentified (memo cut off)",
+   "amount": 19287.5,
+   "n": 34
+  },
+  {
+   "kind": "R",
+   "recipient_class": "other committee (PAC, party, joint fundraising)",
+   "amount": 1855144836.04,
+   "n": 57257170
+  },
+  {
+   "kind": "R",
+   "recipient_class": "candidate committee",
+   "amount": 1797488934.39,
+   "n": 38934651
+  },
+  {
+   "kind": "R",
+   "recipient_class": "Democratic nominee fund",
+   "amount": 1286853.34,
+   "n": 161839
+  },
+  {
+   "kind": "R",
+   "recipient_class": "unidentified (memo cut off)",
+   "amount": 673078.29,
+   "n": 19517
+  },
+  {
+   "kind": "X",
+   "recipient_class": "candidate committee",
+   "amount": 37867121.1,
+   "n": 243955
+  },
+  {
+   "kind": "X",
+   "recipient_class": "other committee (PAC, party, joint fundraising)",
+   "amount": 37354737.31,
+   "n": 671030
+  }
+ ],
+ "actblue_filings": [
+  [
+   1720554,
+   "MY",
+   "2023-06-30T00:00:00"
+  ],
+  [
+   1752852,
+   "YE",
+   "2023-12-31T00:00:00"
+  ],
+  [
+   1758569,
+   "M2",
+   "2024-01-31T00:00:00"
+  ],
+  [
+   1765652,
+   "M3",
+   "2024-02-29T00:00:00"
+  ],
+  [
+   1779040,
+   "M4",
+   "2024-03-31T00:00:00"
+  ],
+  [
+   1785179,
+   "M5",
+   "2024-04-30T00:00:00"
+  ],
+  [
+   1791562,
+   "M6",
+   "2024-05-31T00:00:00"
+  ],
+  [
+   1805179,
+   "M7",
+   "2024-06-30T00:00:00"
+  ],
+  [
+   1817884,
+   "M9",
+   "2024-08-31T00:00:00"
+  ],
+  [
+   1833806,
+   "M10",
+   "2024-09-30T00:00:00"
+  ],
+  [
+   1841874,
+   "12G",
+   "2024-10-16T00:00:00"
+  ],
+  [
+   1857001,
+   "30G",
+   "2024-11-25T00:00:00"
+  ],
+  [
+   1864088,
+   "M8",
+   "2024-07-31T00:00:00"
+  ],
+  [
+   1872619,
+   "YE",
+   "2024-12-31T00:00:00"
+  ]
+ ],
+ "actblue_checks_passed": 56,
+ "actblue_checks_total": 56,
+ "unidentified": [
+  {
+   "kind": "R",
+   "memo_name": "NAVAJO COUNTY NATIVE ORGANIZING FUND A PROJECT OF THE ARIZONA DEMOCRATIC PARTY (C00166",
+   "n": 18379,
+   "amount": 549028.95
+  },
+  {
+   "kind": "R",
+   "memo_name": "SACRAMENTO COUNTY DEMOCRATIC CENTRAL COMMITTEE: UNITED CAMPAIGN COMMITTEE-FEDERAL (C00",
+   "n": 1044,
+   "amount": 48980.84
+  },
+  {
+   "kind": "R",
+   "memo_name": "SYLVESTER TURNER CAMPAIGN ()",
+   "n": 65,
+   "amount": 35503.0
+  },
+  {
+   "kind": "R",
+   "memo_name": "LATINO LEADERS FOR EQUALITY, GROWTH, OPPORTUNITY, PROGRESSIVE ACTION AND CHANGE (C0057",
+   "n": 16,
+   "amount": 21000.0
+  },
+  {
+   "kind": "F",
+   "memo_name": null,
+   "n": 34,
+   "amount": 19287.5
+  },
+  {
+   "kind": "R",
+   "memo_name": "MINNESOTA DEMOCRATIC FARMER LABOR PARTY (41-0629916)",
+   "n": 12,
+   "amount": 18562.5
+  },
+  {
+   "kind": "R",
+   "memo_name": "ASIAN AMERICAN PACIFIC ISLANDER COALITION AGAINST HATE POLITICAL ACTION COMMITTEE (C00",
+   "n": 1,
+   "amount": 3.0
+  }
+ ],
+ "committee_checks_passed": 1123,
+ "committee_checks_total": 1123
+}
